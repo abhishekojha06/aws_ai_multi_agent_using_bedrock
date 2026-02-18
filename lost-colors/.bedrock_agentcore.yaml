@@ -1,0 +1,72 @@
+default_agent: agent_multimodal_data_agent
+agents:
+  agent_multimodal_data_agent:
+    name: agent_multimodal_data_agent
+    language: python
+    node_version: '20'
+    entrypoint: /home/ubuntu/environment/GameDay/lost-colors/agent/multimodal_data_agent.py
+    deployment_type: container
+    runtime_type: null
+    platform: linux/arm64
+    container_runtime: docker
+    source_path: /home/ubuntu/environment/GameDay/lost-colors/agent
+    aws:
+      execution_role: arn:aws:iam::257394449867:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-ca7de2e8d3
+      execution_role_auto_create: false
+      account: '257394449867'
+      region: us-east-1
+      ecr_repository: 257394449867.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-agent_multimodal_data_agent
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: agent_multimodal_data_agent-LxRwxY821E
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:257394449867:runtime/agent_multimodal_data_agent-LxRwxY821E
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-agent_multimodal_data_agent-builder
+      execution_role: arn:aws:iam::257394449867:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-ca7de2e8d3
+      source_bucket: bedrock-agentcore-codebuild-sources-257394449867-us-east-1
+    memory:
+      mode: STM_AND_LTM
+      memory_id: agent_multimodal_data_agent_mem-s7TEmd2YPi
+      memory_arn: null
+      memory_name: agent_multimodal_data_agent_memory
+      event_expiry_days: 30
+      first_invoke_memory_check_done: false
+      was_created_by_toolkit: false
+    identity:
+      credential_providers:
+      - name: agent-to-gateway-provider
+        arn: arn:aws:bedrock-agentcore:us-east-1:257394449867:token-vault/default/oauth2credentialprovider/agent-to-gateway-provider
+        type: cognito
+        callback_url: https://bedrock-agentcore.us-east-1.amazonaws.com/identities/oauth2/callback/d5035904-1bf8-4d4c-b46f-51eaed74afb4
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    authorizer_configuration:
+      customJWTAuthorizer:
+        discoveryUrl: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_l24lAQjlP/.well-known/openid-configuration
+        allowedClients:
+        - 55o906jajlpj43gceem330r2cs
+        allowedAudience:
+        - 55o906jajlpj43gceem330r2cs
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false
